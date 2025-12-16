@@ -1,0 +1,32 @@
+[package]
+name = "vms-onvif"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "vms-onvif"
+path = "src/main.rs"
+
+[dependencies]
+vms-common = { path = "../../libs/vms-common" }
+tokio = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+anyhow = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+uuid = { workspace = true }
+chrono = { workspace = true }
+
+# ONVIF support - usando a crate mais estável
+onvif-cam-rs = "0.2"
+
+# HTTP client
+reqwest = { version = "0.12", features = ["json"] }
+
+# Async
+futures = "0.3"
+async-trait = "0.1"
